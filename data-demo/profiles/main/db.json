@@ -1,0 +1,287 @@
+{
+  "memories": [
+    {
+      "id": "m01",
+      "date": "2004-09-06",
+      "endDate": null,
+      "title": "First day of school",
+      "emoji": "🎒",
+      "note": "Cried for ten minutes, then made a best friend by lunch.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m02",
+      "date": "2008-04-19",
+      "endDate": null,
+      "title": "Learned to ride a bike",
+      "emoji": "🚲",
+      "note": "Dad let go of the seat two streets before he said he did.",
+      "media": [
+        {
+          "file": "media/main/bike.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m13",
+      "date": "2010-08-14",
+      "endDate": null,
+      "title": "We got a puppy — Milo",
+      "emoji": "🐶",
+      "note": "He chewed one shoe from every pair in the house within a week. Kept him anyway.",
+      "media": [
+        {
+          "file": "media/main/puppy.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m03",
+      "date": "2012-11-16",
+      "endDate": null,
+      "title": "Won the science fair",
+      "emoji": "🏆",
+      "note": "A baking-soda volcano beat three robots. Still proud.",
+      "media": [
+        {
+          "file": "media/main/science-fair.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m14",
+      "date": "2013-06-30",
+      "endDate": null,
+      "title": "First glasses",
+      "emoji": "👓",
+      "note": "Turns out trees have individual leaves. Who knew.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m04",
+      "date": "2015-03-14",
+      "endDate": null,
+      "title": "Wrote my first program",
+      "emoji": "💻",
+      "note": "print(\"hello world\") — and then I couldn't stop.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m05",
+      "date": "2016-05-27",
+      "endDate": null,
+      "title": "Graduated high school",
+      "emoji": "🎓",
+      "note": "",
+      "media": [
+        {
+          "file": "media/main/graduation.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m06",
+      "date": "2016-08-22",
+      "endDate": null,
+      "title": "Started college",
+      "emoji": "🏫",
+      "note": "Tiny dorm room, giant plans.",
+      "media": [
+        {
+          "file": "media/main/college.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m15",
+      "date": "2017-07-12",
+      "endDate": null,
+      "title": "Cooked dinner for the whole family",
+      "emoji": "🍳",
+      "note": "Three courses. Only one small fire.",
+      "media": [
+        {
+          "file": "media/main/cooking.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m07",
+      "date": "2018-12-08",
+      "endDate": null,
+      "title": "First concert",
+      "emoji": "🎸",
+      "note": "Ears rang for two days. Worth it.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m16",
+      "date": "2019-04-06",
+      "endDate": null,
+      "title": "First apartment of my own",
+      "emoji": "🏠",
+      "note": "One mattress, zero chairs, all mine.",
+      "media": [
+        {
+          "file": "media/main/apartment.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m08",
+      "date": "2020-09-01",
+      "endDate": null,
+      "title": "First real job",
+      "emoji": "💼",
+      "note": "Called mom before I even signed the offer.",
+      "media": [
+        {
+          "file": "media/main/first-job.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m17",
+      "date": "2021-11-20",
+      "endDate": null,
+      "title": "Got into photography",
+      "emoji": "📷",
+      "note": "Bought a used camera off a stranger in a parking lot. Best sketchy purchase ever.",
+      "media": [
+        {
+          "file": "media/main/photography.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m09",
+      "date": "2022-04-18",
+      "endDate": null,
+      "title": "Bought my first car",
+      "emoji": "🚗",
+      "note": "Used, dented, perfect.",
+      "media": [
+        {
+          "file": "media/main/first-car.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m10",
+      "date": "2023-10-08",
+      "endDate": null,
+      "title": "First half-marathon",
+      "emoji": "🏃",
+      "note": "2:07:33. The last 3km were pure stubbornness.",
+      "media": [
+        {
+          "file": "media/main/half-marathon.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/main/half-marathon-2.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/main/half-marathon-3.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "main"
+    },
+    {
+      "id": "m18",
+      "date": "2024-05-04",
+      "endDate": null,
+      "title": "Balcony garden actually survived",
+      "emoji": "🌱",
+      "note": "Two tomatoes. TWO. A harvest.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m11",
+      "date": "2025-01-01",
+      "endDate": null,
+      "title": "Started journaling weekly",
+      "emoji": "✍️",
+      "note": "This app is basically the reason.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m19",
+      "date": "2025-08-30",
+      "endDate": null,
+      "title": "First piano recital",
+      "emoji": "🎹",
+      "note": "Adult beginner class. Played Für Elise at 60% speed and got a standing ovation from four parents who weren't mine.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m12",
+      "date": "2026-02-10",
+      "endDate": null,
+      "title": "Launched my side project",
+      "emoji": "🚀",
+      "note": "Twelve users on day one. Eleven were friends. One wasn't!",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m20",
+      "date": "2026-02-12",
+      "endDate": null,
+      "title": "First paying customer",
+      "emoji": "🥇",
+      "note": "$9. Framed the Stripe email (mentally).",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m21",
+      "date": "2026-02-14",
+      "endDate": null,
+      "title": "Featured in a newsletter",
+      "emoji": "📰",
+      "note": "One sentence, 40,000 subscribers, server survived.",
+      "media": [],
+      "profile": "main"
+    },
+    {
+      "id": "m22",
+      "date": "2016-05-28",
+      "endDate": null,
+      "title": "Graduation party",
+      "emoji": "🎉",
+      "note": "The whole class in one backyard, one last time.",
+      "media": [],
+      "profile": "main"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Demo",
+  "birthDate": "1998-06-15",
+  "yearMarks": true,
+  "pillMode": "stacked",
+  "activeProfile": "main",
+  "profiles": [
+    {
+      "id": "main",
+      "name": "Main",
+      "emoji": "🏠"
+    },
+    {
+      "id": "dating",
+      "name": "Dating",
+      "emoji": "❤️"
+    },
+    {
+      "id": "travel",
+      "name": "Travel",
+      "emoji": "🌍"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "memories": [
+    {
+      "id": "t01",
+      "date": "2019-06-10",
+      "endDate": "2019-06-24",
+      "title": "Backpacking through Europe",
+      "emoji": "🌍",
+      "note": "Five countries, one backpack, three lost socks. The night train to Vienna was the best hostel we had.",
+      "media": [
+        {
+          "file": "media/travel/europe-video.mp4",
+          "type": "video"
+        },
+        {
+          "file": "media/travel/europe-1.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-2.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-3.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-4.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-5.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-6.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-7.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/europe-8.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "travel"
+    },
+    {
+      "id": "t03",
+      "date": "2022-09-30",
+      "endDate": "2022-10-04",
+      "title": "Solo city weekend",
+      "emoji": "🏙️",
+      "note": "Ate alone at a nice restaurant for the first time and felt like a movie character.",
+      "media": [
+        {
+          "file": "media/travel/city-weekend.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "travel"
+    },
+    {
+      "id": "t02",
+      "date": "2024-11-02",
+      "endDate": "2024-11-06",
+      "title": "Mountains in November",
+      "emoji": "⛰️",
+      "note": "Cold hands, hot chai, no phone signal. Perfect.",
+      "media": [
+        {
+          "file": "media/travel/mountains-1.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/mountains-2.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "travel"
+    },
+    {
+      "id": "t04",
+      "date": "2025-09-14",
+      "endDate": "2025-09-20",
+      "title": "Island week",
+      "emoji": "🏝️",
+      "note": "Snorkeled every morning, read every afternoon, forgot what day it was by Wednesday.",
+      "media": [
+        {
+          "file": "media/travel/island-video.mp4",
+          "type": "video"
+        },
+        {
+          "file": "media/travel/island-1.jpg",
+          "type": "image"
+        },
+        {
+          "file": "media/travel/island-2.jpg",
+          "type": "image"
+        }
+      ],
+      "profile": "travel"
+    }
+  ]
+}

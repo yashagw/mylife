@@ -1,0 +1,13 @@
+{
+  "name": "mylife",
+  "version": "1.0.0",
+  "description": "A local, personal life-in-weeks memory app",
+  "scripts": {
+    "start": "node server.js",
+    "demo": "DATA_DIR=data-demo PORT=4322 node server.js",
+    "test": "node test/e2e.js"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}

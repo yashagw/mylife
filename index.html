@@ -1,0 +1,1355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life in Weeks</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗓️</text></svg>">
+<style>
+  :root {
+    --bg: #FAF6F0;
+    --ink: #46403a;
+    --ink-soft: #8a8178;
+    --card: #ffffff;
+    --line: #e9e2d8;
+    --accent: #d98960;
+    --accent-soft: rgba(217, 137, 96, .16);
+    --paper: #fdfbf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-rounded, -apple-system, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+    padding: 40px clamp(16px, 4vw, 56px) 120px;
+  }
+  a { color: var(--accent); }
+  a:hover { color: #c07043; }
+
+  header {
+    display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;
+    margin: 0 auto 8px; max-width: 100%;
+  }
+  h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+  .stats { color: var(--ink-soft); font-size: 14px; }
+  .header-actions { margin-left: auto; display: flex; gap: 8px; }
+  .ghost-btn {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 13px; padding: 6px 14px; border-radius: 999px;
+    cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out;
+  }
+  .ghost-btn:hover { border-color: var(--accent); }
+
+  #profile-bar { display: flex; gap: 7px; margin: 10px auto 0; max-width: 100%; flex-wrap: wrap; }
+  .pchip {
+    border: 1px solid var(--line); background: var(--card); color: var(--ink);
+    font: inherit; font-size: 13px; font-weight: 600; padding: 5px 13px;
+    border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: border-color .15s ease-out, background .15s ease-out, color .15s ease-out;
+  }
+  .pchip:hover { border-color: #d8cfc2; }
+  .pchip.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .pchip.add { color: var(--ink-soft); font-weight: 400; }
+  .pchip.add:hover { color: var(--accent); border-color: var(--accent); }
+
+  .set-zone { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 10px; }
+  .set-h {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+    font-weight: 600; color: var(--ink-soft);
+  }
+  .set-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    font-size: 13.5px; color: var(--ink); cursor: pointer;
+  }
+  .set-row select { width: auto; font-size: 13px; padding: 7px 32px 7px 11px; }
+  .switch {
+    appearance: none; -webkit-appearance: none; width: 38px; height: 23px; padding: 0;
+    border: none; border-radius: 999px; background: #e3dbd0; position: relative;
+    cursor: pointer; flex-shrink: 0; transition: background .15s ease-out;
+  }
+  .switch::after {
+    content: ''; position: absolute; top: 3px; left: 3px; width: 17px; height: 17px;
+    border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(50, 42, 32, .25);
+    transition: left .15s ease-out;
+  }
+  .switch:checked { background: var(--accent); }
+  .switch:checked::after { left: 18px; }
+  .switch:focus { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); }
+  .prof-row {
+    display: flex; align-items: center; gap: 10px; font-size: 13.5px;
+    padding: 9px 0; border-bottom: 1px solid #f3ede4;
+  }
+  .prof-row:last-child { border-bottom: none; }
+  .prof-row .pe {
+    width: 32px; height: 32px; border-radius: 10px; background: #f5eee4; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 16px;
+  }
+  .prof-row .pn { font-weight: 600; }
+  .prof-row .pc { color: var(--ink-soft); font-size: 12.5px; }
+  .prof-row .acts { margin-left: auto; display: flex; gap: 6px; }
+  .prof-row .acts button {
+    border: 1px solid var(--line); background: #fff; border-radius: 999px;
+    padding: 4px 11px; font-size: 12px; font-family: inherit; color: var(--ink-soft);
+    cursor: pointer; transition: border-color .15s ease-out, color .15s ease-out;
+  }
+  .prof-row .acts button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+  .prof-row .acts button.danger:hover:not(:disabled) { border-color: #e4c8c2; color: #c0392b; }
+  .prof-row .acts button:disabled { opacity: .4; cursor: default; }
+  .pill-count {
+    font-size: 10.5px; font-weight: 700; color: #5a5248;
+    background: rgba(70, 60, 45, .12); border-radius: 999px; padding: 1px 6px;
+  }
+
+  #profile-emoji-preview {
+    width: 52px; height: 52px; border-radius: 14px; border: 1px solid var(--line);
+    background: var(--paper); display: flex; align-items: center; justify-content: center;
+    font-size: 28px; flex-shrink: 0;
+  }
+  .emoji-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+    gap: 4px; max-height: 168px; overflow-y: auto;
+    border: 1px solid var(--line); border-radius: 12px; padding: 8px; background: var(--paper);
+  }
+  .emoji-grid button {
+    border: none; background: none; font-size: 21px; cursor: pointer;
+    padding: 6px 0; border-radius: 9px; line-height: 1;
+    transition: background .12s ease-out;
+  }
+  .emoji-grid button:hover { background: #f3ece2; }
+  .emoji-grid button.selected { background: #f0e2d3; box-shadow: 0 0 0 1.5px var(--accent); }
+
+  .decade { margin: 34px auto 0; max-width: 100%; }
+  @media (prefers-reduced-motion: no-preference) {
+    .decade { animation: rise .22s ease-out both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+  }
+  .decade h2 {
+    font-size: 16px; font-weight: 700; color: var(--ink);
+    margin-bottom: 11px; letter-spacing: -0.01em;
+  }
+  .weeks { display: flex; flex-wrap: wrap; gap: 5px; }
+
+  .wk {
+    width: 17px; height: 26px; border-radius: 7px;
+    border: 1px solid; cursor: pointer;
+    transition: transform .12s ease-out;
+    /* grow slightly to absorb row leftovers so every row ends flush right */
+    flex: 1 0 17px; max-width: 23px;
+  }
+  .wk:hover { transform: scale(1.25); }
+  .wk.future { background: #fff; border-color: #eae4da; }
+  .wk.yr { border-width: 1.5px; }         /* week containing Jan 1 */
+  .wk.yr.future { border-color: #d9d1c5; }
+  .wk.now { box-shadow: 0 0 0 2.5px var(--accent); }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 7px;
+    height: 26px; padding: 0 11px; border-radius: 8px;
+    border: 1px solid; font-size: 13px; font-weight: 600;
+    cursor: pointer; white-space: nowrap; color: #4a443c;
+    transition: transform .12s ease-out, box-shadow .12s ease-out;
+  }
+  .pill:hover { transform: scale(1.04); box-shadow: 0 2px 8px rgba(70, 60, 45, .1); }
+  .pill .cam { font-size: 11px; opacity: .75; }
+
+  /* ---------- modals ---------- */
+  .overlay {
+    position: fixed; inset: 0; background: rgba(60, 52, 42, 0.35);
+    display: flex; align-items: flex-start; justify-content: center;
+    padding: 6vh 16px; z-index: 50; overflow-y: auto; backdrop-filter: blur(3px);
+    visibility: hidden; opacity: 0;
+    transition: opacity .16s ease-out, visibility .16s;
+  }
+  .overlay.open { visibility: visible; opacity: 1; }
+  .modal {
+    background: var(--card); border-radius: 20px; width: 100%; max-width: 560px;
+    padding: 28px; box-shadow: 0 24px 60px rgba(70, 60, 45, .18);
+    transform: translateY(8px) scale(.985);
+    transition: transform .18s ease-out;
+  }
+  .overlay.open .modal { transform: none; }
+  .modal h3 { font-size: 20px; margin-bottom: 2px; letter-spacing: -0.015em; }
+  .modal .sub { color: var(--ink-soft); font-size: 13.5px; margin-bottom: 18px; }
+  .modal-close {
+    float: right; border: none; background: none; font-size: 20px; cursor: pointer;
+    color: var(--ink-soft); line-height: 1; padding: 4px; border-radius: 8px;
+    transition: color .15s ease-out;
+  }
+  .modal-close:hover { color: var(--ink); }
+
+  /* first-run welcome strip: a tiny sample of the grid to come */
+  #setup-hero { display: none; gap: 5px; align-items: center; margin-bottom: 18px; }
+  #setup-hero .hc { width: 17px; height: 26px; border-radius: 7px; border: 1px solid; }
+  #setup-hero .hp {
+    display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px;
+    border-radius: 8px; border: 1px solid; font-size: 12px; font-weight: 600; color: #4a443c;
+    white-space: nowrap;
+  }
+
+  .day-strip { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+  .day-chip {
+    flex: 1; min-width: 56px; text-align: center; padding: 7px 4px; border-radius: 10px;
+    border: 1px solid var(--line); font-size: 12px; color: var(--ink-soft);
+    cursor: pointer; background: var(--paper);
+    transition: border-color .15s ease-out, background .15s ease-out;
+  }
+  .day-chip:hover { border-color: #d8cfc2; }
+  .day-chip b { display: block; font-size: 14px; color: var(--ink); font-weight: 600; }
+  .day-chip.today { border-color: var(--accent); }
+  .day-chip.selected { background: #f6ede4; border-color: var(--accent); }
+
+  /* ---------- memory card ---------- */
+  .mem-card {
+    border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px 17px;
+    margin-bottom: 14px; background: var(--paper);
+    transition: border-color .15s ease-out;
+  }
+  .mem-card:hover { border-color: #ddd3c5; }
+  .mem-head { display: flex; align-items: flex-start; gap: 12px; }
+  .mem-emoji {
+    width: 42px; height: 42px; border-radius: 13px; background: #f5eee4;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 21px; flex-shrink: 0; line-height: 1;
+  }
+  .mem-headtext { flex: 1; min-width: 0; padding-top: 1px; }
+  .mem-head .t {
+    display: block; font-weight: 700; font-size: 15.5px;
+    letter-spacing: -0.01em; line-height: 1.3; overflow-wrap: break-word;
+  }
+  .mem-head .d { display: block; color: var(--ink-soft); font-size: 12px; margin-top: 3px; }
+  .mem-actions { display: flex; flex-shrink: 0; margin-top: -2px; }
+  .mem-del, .mem-edit {
+    border: none; background: none; color: #c9beb2; cursor: pointer; font-size: 14px;
+    padding: 4px 5px; border-radius: 8px;
+    transition: color .15s ease-out;
+  }
+  .mem-del:hover { color: #c0392b; }
+  .mem-edit:hover { color: var(--accent); }
+  @media (hover: hover) {
+    .mem-card .mem-actions { opacity: 0; transition: opacity .15s ease-out; }
+    .mem-card:hover .mem-actions, .mem-card:focus-within .mem-actions { opacity: 1; }
+  }
+  .mem-note {
+    font-size: 14px; color: #6b635a; margin-top: 11px; line-height: 1.65;
+    white-space: pre-wrap; overflow-wrap: break-word; max-width: 62ch;
+    text-wrap: pretty;
+  }
+
+  /* media: 1 photo = wide lead · 2 = pair · 3+ = lead + grid */
+  .mem-media {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 6px; margin-top: 13px;
+  }
+  .mem-media .thumb {
+    position: relative; aspect-ratio: 1; border-radius: 11px; overflow: hidden;
+    cursor: pointer; background: #eee7dd; border: 1px solid var(--line);
+  }
+  .mem-media .thumb.lead { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+  .mem-media[data-n="1"] .thumb.lead { aspect-ratio: 3 / 2; }
+  .mem-media[data-n="2"] { grid-template-columns: 1fr 1fr; }
+  .mem-media[data-n="2"] .thumb { aspect-ratio: 4 / 3; }
+  .mem-media img, .mem-media video {
+    width: 100%; height: 100%; object-fit: cover; display: block;
+    transition: transform .18s ease-out;
+  }
+  .mem-media .thumb:hover img, .mem-media .thumb:hover video { transform: scale(1.03); }
+  .thumb .play {
+    position: absolute; inset: 0; margin: auto; width: 38px; height: 38px;
+    border-radius: 50%; background: rgba(40, 33, 26, .55);
+    color: #fff; font-size: 13px; padding-left: 3px;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; backdrop-filter: blur(2px);
+  }
+  .thumb .more {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    background: rgba(40, 33, 26, .52); color: #fff; font-size: 17px; font-weight: 700;
+    letter-spacing: .02em; pointer-events: none; backdrop-filter: blur(1.5px);
+  }
+  .thumb .rm {
+    position: absolute; top: 4px; right: 4px; width: 20px; height: 20px;
+    border: none; border-radius: 50%; background: rgba(40, 33, 26, .6); color: #fff;
+    font-size: 11px; line-height: 1; cursor: pointer;
+    transition: background .12s ease-out;
+  }
+  .thumb .rm:hover { background: #c0392b; }
+
+  /* small square strips: existing media while editing + new-file previews */
+  #form-media, #new-media-previews { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0; }
+  #form-media .thumb, #new-media-previews .thumb {
+    width: 76px; height: 76px; aspect-ratio: auto; flex: none;
+  }
+  #form-media .thumb .play, #new-media-previews .thumb .play {
+    width: 28px; height: 28px; font-size: 10px;
+  }
+
+  /* warm empty state inside a week */
+  .empty-week {
+    display: flex; align-items: center; gap: 14px;
+    border: 1.5px dashed #ddd3c5; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 16px; background: var(--paper);
+  }
+  .empty-week .ew-emoji { font-size: 24px; flex-shrink: 0; }
+  .empty-week b { display: block; font-size: 14px; font-weight: 600; margin-bottom: 1px; }
+  .empty-week span { color: var(--ink-soft); font-size: 13px; line-height: 1.5; }
+
+  .add-toggle {
+    width: 100%; padding: 11px; border-radius: 12px; border: 1.5px dashed #ddd3c5;
+    background: none; color: var(--ink-soft); font: inherit; font-size: 14px; cursor: pointer;
+    margin-top: 6px;
+    transition: border-color .15s ease-out, color .15s ease-out;
+  }
+  .add-toggle:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ---------- add / edit form ---------- */
+  form.add-form {
+    margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: grid; gap: 13px;
+  }
+  .add-form label.f {
+    font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+    font-weight: 600; gap: 6px;
+  }
+  .add-form input, .add-form textarea { border-radius: 7px; background: #fff; }
+  .form-footer { justify-content: flex-end; border-top: 1px solid var(--line); padding-top: 14px; margin-top: 2px; }
+  .form-footer .primary-btn { padding: 10px 24px; }
+  .form-footer .ghost-btn { padding: 10px 18px; font-size: 14px; }
+  .row { display: flex; gap: 10px; }
+  input, textarea, select {
+    font: inherit; font-size: 14px; color: var(--ink);
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px;
+    background: var(--paper); width: 100%;
+    transition: border-color .15s ease-out, box-shadow .15s ease-out;
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+  textarea { resize: vertical; min-height: 64px; line-height: 1.55; }
+  label.f { font-size: 12px; color: var(--ink-soft); display: grid; gap: 5px; position: relative; }
+  #emoji-input { width: 64px; text-align: center; font-size: 18px; }
+  .emoji-quick { display: flex; gap: 3px; flex-wrap: wrap; align-items: center; margin-top: -4px; }
+  .emoji-quick button {
+    border: none; background: none; font-size: 19px; cursor: pointer; padding: 4px 5px;
+    border-radius: 8px; line-height: 1;
+    transition: background .12s ease-out, transform .12s ease-out;
+  }
+  .emoji-quick button:hover { background: #f3ece2; transform: scale(1.12); }
+  .emoji-quick button.selected { background: #f0e2d3; box-shadow: 0 0 0 1.5px var(--accent); }
+
+  /* file drop zone (the real input is visually hidden but still labelled) */
+  .drop-zone {
+    border: 1.5px dashed #ddd3c5; border-radius: 12px; padding: 18px 14px 16px;
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    text-align: center; cursor: pointer; background: var(--paper);
+    transition: border-color .15s ease-out, background .15s ease-out;
+  }
+  .drop-zone:hover, .drop-zone.drag { border-color: var(--accent); background: #faf1e8; }
+  .drop-zone .dz-icon { font-size: 20px; margin-bottom: 2px; }
+  .drop-zone .dz-text { font-size: 13px; color: var(--ink); font-weight: 600; }
+  #file-input {
+    position: absolute; width: 1px; height: 1px; opacity: 0;
+    overflow: hidden; pointer-events: none;
+  }
+  .file-note { font-size: 12px; color: var(--ink-soft); }
+
+  .primary-btn {
+    background: var(--ink); color: #fff; border: none; font: inherit; font-size: 14.5px;
+    font-weight: 600; padding: 11px; border-radius: 12px; cursor: pointer;
+    transition: background .15s ease-out;
+  }
+  .primary-btn:hover { background: #332e28; }
+  .primary-btn:disabled { opacity: .5; cursor: default; }
+
+  /* ---------- lightbox ---------- */
+  #lightbox {
+    position: fixed; inset: 0; background: rgba(25, 21, 16, .92); z-index: 100;
+    display: flex; align-items: center; justify-content: center; cursor: zoom-out;
+    visibility: hidden; opacity: 0;
+    transition: opacity .18s ease-out, visibility .18s;
+  }
+  #lightbox.open { visibility: visible; opacity: 1; }
+  #lightbox .lb-stage {
+    display: flex; flex-direction: column; align-items: center; gap: 13px;
+    max-width: 92vw; margin: 0; transform: scale(.975);
+    transition: transform .18s ease-out;
+  }
+  #lightbox.open .lb-stage { transform: none; }
+  #lightbox img, #lightbox video {
+    max-width: 92vw; max-height: 80vh; border-radius: 14px;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, .45);
+  }
+  #lightbox video { cursor: default; }
+  .lb-caption {
+    display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; justify-content: center;
+    color: #f3ede4; font-size: 14px; font-weight: 600; letter-spacing: -0.005em;
+    max-width: 88vw; text-align: center; cursor: default;
+  }
+  .lb-caption .lb-date { color: #a99e90; font-size: 12.5px; font-weight: 400; }
+  .lb-caption .lb-count { color: #a99e90; font-size: 12.5px; font-weight: 400; }
+  .lb-x {
+    position: fixed; top: 18px; right: 18px; width: 40px; height: 40px;
+    border: none; border-radius: 50%; background: rgba(255, 255, 255, .1);
+    color: #f3ede4; font-size: 16px; cursor: pointer; line-height: 1;
+    transition: background .15s ease-out;
+  }
+  .lb-x:hover { background: rgba(255, 255, 255, .2); }
+  .lb-nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border: none; border-radius: 50%;
+    background: rgba(255, 255, 255, .1); color: #f3ede4;
+    font-size: 22px; line-height: 1; cursor: pointer; padding-bottom: 3px;
+    transition: background .15s ease-out;
+  }
+  .lb-nav:hover { background: rgba(255, 255, 255, .2); }
+  .lb-prev { left: 18px; }
+  .lb-next { right: 18px; }
+
+  /* hover tooltip */
+  #tip {
+    position: fixed; z-index: 60; pointer-events: none;
+    background: #3d3730; color: #f7f2ea; border-radius: 9px;
+    padding: 6px 11px 7px; font-size: 12px; line-height: 1.35;
+    box-shadow: 0 6px 18px rgba(50, 42, 32, .25);
+    opacity: 0; transform: translateY(3px); transition: opacity .12s, transform .12s;
+    white-space: nowrap;
+  }
+  #tip.show { opacity: 1; transform: translateY(0); }
+  #tip .range { font-weight: 600; }
+  #tip .meta { color: #b8ad9f; font-size: 11px; }
+
+  .empty-hint { color: var(--ink-soft); font-size: 13.5px; margin-bottom: 14px; }
+  footer { margin-top: 60px; color: #b5aca0; font-size: 12.5px; text-align: center; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+      animation-iteration-count: 1 !important;
+    }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 22px 10px 80px; }
+    h1 { font-size: 21px; }
+    .header-actions { margin-left: 0; }
+    .decade { margin-top: 26px; }
+    .overlay { padding: 3vh 10px; }
+    .modal { padding: 20px 16px; border-radius: 16px; }
+    input, textarea, select { font-size: 16px; } /* prevents iOS auto-zoom on focus */
+    form.add-form .row { flex-direction: column; }
+    form.add-form .row:last-child { flex-direction: row; }
+    #emoji-input { width: 100%; }
+    .day-chip { min-width: 40px; }
+    .mem-emoji { width: 36px; height: 36px; border-radius: 11px; font-size: 18px; }
+    .mem-media[data-n="1"] .thumb.lead { aspect-ratio: 4 / 3; }
+    #form-media .thumb, #new-media-previews .thumb { width: 68px; height: 68px; }
+    .mem-actions { opacity: 1; }
+    .lb-x { top: 12px; right: 12px; }
+    .lb-nav { width: 38px; height: 38px; font-size: 19px; }
+    .lb-prev { left: 8px; }
+    .lb-next { right: 8px; }
+    #lightbox img, #lightbox video { max-height: 72vh; border-radius: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1 id="page-title">My Life in Weeks</h1>
+  <span class="stats" id="stats"></span>
+  <div class="header-actions">
+    <button class="ghost-btn" id="jump-today">↓ today</button>
+    <button class="ghost-btn" id="settings-btn">settings</button>
+  </div>
+</header>
+<div id="profile-bar"></div>
+
+<div id="grid"></div>
+
+<footer>every box is one week of your life · everything is stored locally in the <code>data/</code> folder</footer>
+
+<!-- week modal -->
+<div class="overlay" id="week-overlay">
+  <div class="modal">
+    <button class="modal-close" data-close="week-overlay">✕</button>
+    <h3 id="week-title"></h3>
+    <div class="sub" id="week-sub"></div>
+    <div class="day-strip" id="day-strip"></div>
+    <div id="week-memories"></div>
+    <button class="add-toggle" id="add-toggle">＋ add a memory to this week</button>
+    <form class="add-form" id="add-form" style="display:none">
+      <div class="row">
+        <label class="f">emoji
+          <input id="emoji-input" maxlength="4" value="📌">
+        </label>
+        <label class="f" style="flex:1">title
+          <input id="title-input" placeholder="First date with her ❤" required>
+        </label>
+      </div>
+      <div class="emoji-quick" id="emoji-quick"></div>
+      <div class="row">
+        <label class="f" style="flex:1">date
+          <input id="date-input" type="date" required>
+        </label>
+        <label class="f" style="flex:1">until (optional, for trips)
+          <input id="end-date-input" type="date">
+        </label>
+      </div>
+      <label class="f">note (optional)
+        <textarea id="note-input" placeholder="what do you want to remember about this?"></textarea>
+      </label>
+      <div class="mem-media" id="form-media" style="display:none"></div>
+      <label class="f">photos / video (optional)
+        <div class="drop-zone" id="drop-zone">
+          <span class="dz-icon">📷</span>
+          <span class="dz-text">drop photos or videos here, or click to browse</span>
+          <span class="file-note">up to 10 per memory · saved as plain files into data/media/</span>
+        </div>
+        <input id="file-input" type="file" multiple accept="image/*,video/*">
+      </label>
+      <div class="mem-media" id="new-media-previews" style="display:none"></div>
+      <div class="row form-footer">
+        <button class="ghost-btn" id="cancel-btn" type="button">cancel</button>
+        <button class="primary-btn" id="save-btn" type="submit">save memory</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- setup / settings modal -->
+<div class="overlay" id="setup-overlay">
+  <div class="modal">
+    <div id="setup-hero">
+      <span class="hp" style="background:hsl(55 60% 93%); border-color:hsl(55 45% 72%)">🐣 Born</span>
+      <span class="hc" style="background:hsl(55 60% 88%); border-color:hsl(55 45% 78%)"></span>
+      <span class="hc" style="background:hsl(37 60% 88%); border-color:hsl(37 45% 78%)"></span>
+      <span class="hc" style="background:hsl(19 60% 88%); border-color:hsl(19 45% 78%)"></span>
+      <span class="hp" style="background:hsl(19 60% 93%); border-color:hsl(19 45% 72%)">✈️ First trip</span>
+      <span class="hc" style="background:hsl(1 60% 88%); border-color:hsl(1 45% 78%)"></span>
+      <span class="hc" style="background:hsl(343 60% 88%); border-color:hsl(343 45% 78%)"></span>
+      <span class="hc" style="background:hsl(325 60% 88%); border-color:hsl(325 45% 78%)"></span>
+    </div>
+    <h3>👋 about you</h3>
+    <div class="sub">stays on this device — just enough to draw your weeks</div>
+    <form id="setup-form" style="display:grid; gap:12px">
+      <label class="f">your name (optional)
+        <input id="name-input" placeholder="Yash">
+      </label>
+      <label class="f">your birth date
+        <input id="birth-input" type="date" required>
+      </label>
+      <button class="primary-btn" type="submit">let's go</button>
+    </form>
+    <div id="display-zone" class="set-zone" style="display:none">
+      <div class="set-h">display</div>
+      <label class="set-row">
+        <span>mark the first week of each year</span>
+        <input id="yr-marks" type="checkbox" class="switch">
+      </label>
+      <label class="set-row">
+        <span>weeks with several memories</span>
+        <select id="pill-mode">
+          <option value="side">side by side</option>
+          <option value="stacked">stacked (+count)</option>
+        </select>
+      </label>
+    </div>
+    <div id="profiles-zone" class="set-zone" style="display:none">
+      <div class="set-h">profiles</div>
+      <div class="sub" style="margin-bottom:2px">separate lenses on the same life · <b>delete</b> moves a profile's memories back to Main</div>
+      <div id="profiles-manage"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- new profile modal -->
+<div class="overlay" id="profile-overlay">
+  <div class="modal" style="max-width:420px">
+    <button class="modal-close" data-close="profile-overlay">✕</button>
+    <h3>new profile</h3>
+    <div class="sub">another lens on the same life — like Dating, Work or Fitness</div>
+    <form id="profile-form" style="display:grid; gap:14px">
+      <div style="display:flex; gap:12px; align-items:center">
+        <div id="profile-emoji-preview">❤️</div>
+        <label class="f" style="flex:1">name
+          <input id="profile-name-input" placeholder="Dating" required maxlength="20">
+        </label>
+      </div>
+      <div class="emoji-grid" id="profile-emoji-grid"></div>
+      <button class="primary-btn" type="submit">create profile</button>
+    </form>
+  </div>
+</div>
+
+<div id="lightbox"></div>
+<div id="tip"></div>
+
+<script>
+const WEEK = 7 * 864e5;
+const $ = (id) => document.getElementById(id);
+let db = { name: '', birthDate: '', memories: [] };
+let openWeekIdx = null;
+
+// ---------- helpers ----------
+function parseDate(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d, 12); }
+function fmtDate(d, opts) { return d.toLocaleDateString('en-US', opts || { month: 'short', day: 'numeric', year: 'numeric' }); }
+function iso(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+function birth() { return parseDate(db.birthDate); }
+// weeks run Monday→Sunday: week 0 is the Mon–Sun week that contains the birth date
+function weekAnchor() { const b = birth(); return new Date(b.getTime() - ((b.getDay() + 6) % 7) * 864e5); }
+function weekStart(i) { return new Date(weekAnchor().getTime() + i * WEEK); }
+function weekOf(dateStr) { return Math.floor((parseDate(dateStr) - weekAnchor()) / WEEK); }
+function birthdayAt(age) { const b = birth(); return new Date(b.getFullYear() + age, b.getMonth(), b.getDate(), 12); }
+function hueFor(age) { return ((55 - age * 18) % 360 + 360) % 360; }
+function memDateText(m) {
+  return m.endDate && m.endDate !== m.date
+    ? `${fmtDate(parseDate(m.date), {month:'short', day:'numeric'})} → ${fmtDate(parseDate(m.endDate), {month:'short', day:'numeric'})}`
+    : fmtDate(parseDate(m.date), {weekday:'short', month:'short', day:'numeric'});
+}
+
+async function saveDb() {
+  await fetch('/api/db', { method: 'PUT', body: JSON.stringify(db) });
+}
+
+async function reloadDb() {
+  db = await (await fetch('/api/db')).json();
+  render();
+}
+
+// ---------- profiles ----------
+function activeMemories() {
+  return db.memories.filter(m => (m.profile || 'main') === db.activeProfile);
+}
+
+function renderProfileBar() {
+  const bar = $('profile-bar');
+  bar.innerHTML = '';
+  if (!db.birthDate) return;
+  for (const p of db.profiles) {
+    const c = document.createElement('button');
+    c.className = 'pchip' + (p.id === db.activeProfile ? ' active' : '');
+    c.textContent = `${p.emoji} ${p.name}`;
+    c.onclick = async () => {
+      db.activeProfile = p.id;
+      await saveDb();
+      renderProfileBar();
+      render();
+    };
+    bar.appendChild(c);
+  }
+  const add = document.createElement('button');
+  add.className = 'pchip add';
+  add.textContent = '＋ new profile';
+  add.onclick = openProfileModal;
+  bar.appendChild(add);
+}
+
+// ---------- new profile modal ----------
+const PROFILE_EMOJI = [
+  '❤️','💑','💍','🏠','💼','💻','🚀','💰','🎨','🎵','🎬','🎮',
+  '📚','✍️','📷','🏃','🏋️','🧘','⚽','🏏','🌊','⛰️','✈️','🌍',
+  '🐶','🐱','🌱','🍳','🥂','🎓','👨‍👩‍👧','🌙',
+];
+let profileEmoji = '❤️';
+
+$('profile-emoji-grid').innerHTML = PROFILE_EMOJI.map(e => `<button type="button">${e}</button>`).join('');
+$('profile-emoji-grid').querySelectorAll('button').forEach(b => {
+  b.onclick = () => selectProfileEmoji(b.textContent);
+});
+
+function selectProfileEmoji(e) {
+  profileEmoji = e;
+  $('profile-emoji-preview').textContent = e;
+  $('profile-emoji-grid').querySelectorAll('button').forEach(b =>
+    b.classList.toggle('selected', b.textContent === e));
+}
+
+function openProfileModal() {
+  $('profile-form').reset();
+  selectProfileEmoji('❤️');
+  $('profile-overlay').classList.add('open');
+  $('profile-name-input').focus();
+}
+
+$('profile-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const name = $('profile-name-input').value.trim();
+  if (!name) return;
+  const p = { id: 'p' + Date.now(), name, emoji: profileEmoji };
+  db.profiles.push(p);
+  db.activeProfile = p.id;
+  await saveDb();
+  $('profile-overlay').classList.remove('open');
+  renderProfileBar();
+  render();
+};
+
+// ---------- grid ----------
+const DECADE_NAMES = { 0: 'Early Years', 10: 'Teens' };
+function decadeName(d) { return DECADE_NAMES[d] || d + 's'; }
+
+// Rows must NOT hold ~one year of content, or every birthday pill lands at the
+// start of a line and the grid reads as a rigid table. A year's content is
+// ~51 cells + one label pill (~6 cells) ≈ 55-60 cell-widths, so dodge that zone.
+const CELL_PITCH = 22; // 17px cell + 5px gap
+function rowWidth() {
+  const avail = $('grid').clientWidth;
+  let cells = Math.floor((avail + 5) / CELL_PITCH);
+  cells = Math.min(cells, 72);
+  if (cells >= 55 && cells <= 60) cells = 54;
+  if (cells >= 110 && cells <= 120) cells = 108; // two-years-per-row alignment
+  return cells * CELL_PITCH - 5;
+}
+
+function render() {
+  const grid = $('grid');
+  grid.innerHTML = '';
+  if (!db.birthDate) return;
+
+  const now = new Date();
+  const currentWeek = Math.floor((now - weekAnchor()) / WEEK);
+  const age = Math.floor((now - birth()) / (365.25 * 864e5));
+  const endAge = Math.min(91, (Math.floor(age / 10) + 1) * 10);
+
+  // memories by week (active profile only)
+  const visible = activeMemories();
+  const byWeek = new Map();
+  for (const m of visible) {
+    const w = weekOf(m.date);
+    if (!byWeek.has(w)) byWeek.set(w, []);
+    byWeek.get(w).push(m);
+  }
+  // birthday labels by week
+  const bdays = new Map();
+  for (let a = 0; a <= endAge; a++) {
+    const w = Math.floor((birthdayAt(a) - weekAnchor()) / WEEK);
+    bdays.set(w, a);
+  }
+
+  const rw = rowWidth();
+  document.querySelector('header').style.width = rw + 'px';
+  $('profile-bar').style.width = rw + 'px';
+
+  for (let dec = 0; dec < endAge; dec += 10) {
+    const section = document.createElement('div');
+    section.className = 'decade';
+    section.style.width = rw + 'px';
+    const h = document.createElement('h2');
+    h.textContent = decadeName(dec);
+    section.appendChild(h);
+    const wrap = document.createElement('div');
+    wrap.className = 'weeks';
+
+    const startW = Math.floor((birthdayAt(dec) - weekAnchor()) / WEEK);
+    const endW = Math.floor((birthdayAt(Math.min(dec + 10, endAge)) - weekAnchor()) / WEEK);
+
+    for (let w = startW; w < endW; w++) {
+      const ws = weekStart(w);
+      const yearOfLife = Math.floor(w * 7 / 365.25);
+      const hue = hueFor(yearOfLife);
+      const future = w > currentWeek;
+
+      // birthday pill
+      if (bdays.has(w)) {
+        const a = bdays.get(w);
+        if (a > 0) {
+          wrap.appendChild(makePill(w, future, hue, '🎂', `${a} in ${birthdayAt(a).getFullYear()}`, false));
+        } else {
+          wrap.appendChild(makePill(w, false, hue, '🐣', `Born${db.name ? ' — ' + db.name : ''}`, false));
+        }
+      }
+      const mems = byWeek.get(w);
+      if (mems) {
+        if (db.pillMode === 'stacked' && mems.length > 1) {
+          const sorted = [...mems].sort((a, b) => a.date.localeCompare(b.date));
+          const anyMedia = mems.some(m => (m.media || []).length > 0);
+          const pill = makePill(w, future, hue, sorted[0].emoji || '📌', sorted[0].title, anyMedia);
+          const badge = document.createElement('span');
+          badge.className = 'pill-count';
+          badge.textContent = '+' + (mems.length - 1);
+          pill.appendChild(badge);
+          wrap.appendChild(pill);
+        } else {
+          for (const m of mems) {
+            wrap.appendChild(makePill(w, future, hue, m.emoji || '📌', m.title, (m.media || []).length > 0));
+          }
+        }
+      }
+      if (!bdays.has(w) && !mems) {
+        const cell = document.createElement('div');
+        // lite marker on the week that contains Jan 1
+        const wEnd = new Date(ws.getTime() + 6 * 864e5);
+        const newYear = !!db.yearMarks && wEnd.getMonth() === 0 && wEnd.getDate() <= 7;
+        cell.className = 'wk' + (future ? ' future' : '') + (w === currentWeek ? ' now' : '') + (newYear ? ' yr' : '');
+        if (!future) {
+          cell.style.background = `hsl(${hue} 60% 88%)`;
+          cell.style.borderColor = newYear ? `hsl(${hue} 45% 62%)` : `hsl(${hue} 45% 78%)`;
+        }
+        if (w === currentWeek) cell.id = 'current-week';
+        cell.dataset.w = w;
+        cell.onclick = () => openWeek(w);
+        wrap.appendChild(cell);
+      }
+    }
+    section.appendChild(wrap);
+    grid.appendChild(section);
+  }
+
+  const lived = currentWeek.toLocaleString();
+  $('stats').textContent = `${lived} weeks lived · ${visible.length} ${visible.length === 1 ? 'memory' : 'memories'}`;
+  $('page-title').textContent = db.name ? `${db.name}'s Life in Weeks` : 'My Life in Weeks';
+}
+
+function makePill(w, future, hue, emoji, text, hasMedia) {
+  const pill = document.createElement('div');
+  pill.className = 'pill';
+  pill.style.background = future ? '#fff' : `hsl(${hue} 60% 93%)`;
+  pill.style.borderColor = future ? '#eae4da' : `hsl(${hue} 45% 72%)`;
+  pill.dataset.w = w;
+  pill.innerHTML = `<span>${emoji}</span><span>${escapeHtml(text)}</span>` + (hasMedia ? `<span class="cam">📷</span>` : '');
+  pill.onclick = () => openWeek(w);
+  return pill;
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+// ---------- week modal ----------
+function openWeek(w) {
+  openWeekIdx = w;
+  const ws = weekStart(w);
+  const we = new Date(ws.getTime() + 6 * 864e5);
+  const yearOfLife = Math.floor(w * 7 / 365.25);
+  $('week-title').textContent = `${fmtDate(ws, {month:'long', day:'numeric'})} – ${fmtDate(we, {month:'long', day:'numeric', year:'numeric'})}`;
+  $('week-sub').textContent = `week ${w.toLocaleString()} of your life · age ${yearOfLife}`;
+
+  // day strip
+  const strip = $('day-strip');
+  strip.innerHTML = '';
+  const todayIso = iso(new Date());
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(ws.getTime() + i * 864e5);
+    const chip = document.createElement('div');
+    chip.className = 'day-chip' + (iso(d) === todayIso ? ' today' : '');
+    chip.innerHTML = `${d.toLocaleDateString('en-US',{weekday:'short'})}<b>${d.getDate()}</b>`;
+    chip.onclick = () => {
+      $('date-input').value = iso(d);
+      showAddForm();
+      strip.querySelectorAll('.day-chip').forEach(c => c.classList.remove('selected'));
+      chip.classList.add('selected');
+    };
+    strip.appendChild(chip);
+  }
+
+  renderWeekMemories(w);
+
+  // reset form
+  resetFormState();
+  const def = (todayIso >= iso(ws) && todayIso <= iso(we)) ? todayIso : iso(ws);
+  $('date-input').value = def;
+
+  $('week-overlay').classList.add('open');
+}
+
+function mediaThumb(md) {
+  const t = document.createElement('div');
+  t.className = 'thumb';
+  if (md.type === 'video') {
+    t.innerHTML = `<video src="/${md.file}" preload="metadata" muted></video><div class="play">▶</div>`;
+  } else {
+    t.innerHTML = `<img src="/${md.file}" loading="lazy">`;
+  }
+  return t;
+}
+
+function renderWeekMemories(w) {
+  const box = $('week-memories');
+  box.innerHTML = '';
+  const mems = activeMemories().filter(m => weekOf(m.date) === w)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  if (!mems.length) {
+    box.innerHTML = `
+      <div class="empty-week">
+        <span class="ew-emoji">🕊️</span>
+        <div>
+          <b>a quiet week — so far</b>
+          <span>pick a day above, or add a memory below. even small ones are worth keeping.</span>
+        </div>
+      </div>`;
+    return;
+  }
+  for (const m of mems) {
+    const card = document.createElement('div');
+    card.className = 'mem-card';
+    card.innerHTML = `
+      <div class="mem-head">
+        <span class="mem-emoji">${m.emoji || '📌'}</span>
+        <div class="mem-headtext">
+          <span class="t">${escapeHtml(m.title)}</span>
+          <span class="d">${memDateText(m)}</span>
+        </div>
+        <span class="mem-actions">
+          <button class="mem-edit" title="edit">✏️</button>
+          <button class="mem-del" title="delete">🗑</button>
+        </span>
+      </div>
+      ${m.note ? `<div class="mem-note">${escapeHtml(m.note)}</div>` : ''}
+    `;
+    card.querySelector('.mem-edit').onclick = () => startEdit(m);
+    card.querySelector('.mem-del').onclick = async () => {
+      if (!confirm(`Delete "${m.title}"?`)) return;
+      for (const md of m.media || []) {
+        await fetch('/api/' + md.file, { method: 'DELETE' });
+      }
+      db.memories = db.memories.filter(x => x.id !== m.id);
+      await saveDb();
+      renderWeekMemories(w);
+      render();
+    };
+    if ((m.media || []).length) {
+      const mg = document.createElement('div');
+      mg.className = 'mem-media';
+      mg.dataset.n = Math.min(m.media.length, 4); // 1 / 2 / 3 / 4 = "many"
+      const MAX_TILES = 7; // lead + two full rows; the rest lives in the lightbox
+      const shown = m.media.length > MAX_TILES ? m.media.slice(0, MAX_TILES) : m.media;
+      shown.forEach((md, i) => {
+        const t = mediaThumb(md);
+        if (i === 0 && m.media.length !== 2) t.classList.add('lead');
+        if (i === MAX_TILES - 1 && m.media.length > MAX_TILES) {
+          const more = document.createElement('div');
+          more.className = 'more';
+          more.textContent = '+' + (m.media.length - MAX_TILES + 1);
+          t.appendChild(more);
+        }
+        t.onclick = () => openLightbox(m.media, i, m);
+        mg.appendChild(t);
+      });
+      card.appendChild(mg);
+    }
+    box.appendChild(card);
+  }
+}
+
+let editingId = null;
+let formMedia = []; // media already attached while editing (removable)
+
+function showAddForm() {
+  $('add-form').style.display = 'grid';
+  $('add-toggle').style.display = 'none';
+  $('title-input').focus();
+}
+$('add-toggle').onclick = showAddForm;
+
+function resetFormState() {
+  editingId = null;
+  formMedia = [];
+  renderFormMedia();
+  $('add-form').reset();
+  clearPendingFiles();
+  $('emoji-input').value = '📌';
+  syncQuickEmoji();
+  $('save-btn').textContent = 'save memory';
+  $('add-form').style.display = 'none';
+  $('add-toggle').style.display = 'block';
+}
+$('cancel-btn').onclick = resetFormState;
+
+function startEdit(m) {
+  editingId = m.id;
+  formMedia = [...(m.media || [])];
+  showAddForm();
+  $('emoji-input').value = m.emoji || '📌';
+  syncQuickEmoji();
+  $('title-input').value = m.title;
+  $('date-input').value = m.date;
+  $('end-date-input').value = m.endDate || '';
+  $('note-input').value = m.note || '';
+  clearPendingFiles();
+  renderFormMedia();
+  $('save-btn').textContent = 'update memory';
+}
+
+function renderFormMedia() {
+  const box = $('form-media');
+  box.innerHTML = '';
+  box.style.display = formMedia.length ? 'flex' : 'none';
+  formMedia.forEach((md, i) => {
+    const t = mediaThumb(md);
+    const rm = document.createElement('button');
+    rm.className = 'rm';
+    rm.type = 'button';
+    rm.title = 'remove';
+    rm.textContent = '✕';
+    rm.onclick = () => { formMedia.splice(i, 1); renderFormMedia(); };
+    t.appendChild(rm);
+    box.appendChild(t);
+  });
+}
+
+// ----- new-file previews + drop zone (the form still uploads via #file-input.files) -----
+let pendingFiles = [];
+
+function syncPendingToInput() {
+  try {
+    const dt = new DataTransfer();
+    pendingFiles.forEach(f => dt.items.add(f));
+    $('file-input').files = dt.files;
+  } catch (e) { /* very old browsers: input keeps its own list */ }
+}
+
+function clearPendingFiles() {
+  pendingFiles.forEach(p => { if (p._url) URL.revokeObjectURL(p._url); });
+  pendingFiles = [];
+  $('file-input').value = '';
+  renderNewPreviews();
+}
+
+const MAX_MEDIA = 10; // per memory
+function addPendingFiles(list) {
+  let skipped = false;
+  for (const f of list) {
+    if (!/^(image|video)\//.test(f.type)) continue;
+    if (formMedia.length + pendingFiles.length >= MAX_MEDIA) { skipped = true; break; }
+    pendingFiles.push(f);
+  }
+  syncPendingToInput();
+  renderNewPreviews();
+  const note = document.querySelector('#drop-zone .file-note');
+  if (note) note.textContent = skipped
+    ? 'a memory holds up to ' + MAX_MEDIA + ' photos & videos — extra files were skipped'
+    : 'up to ' + MAX_MEDIA + ' per memory · saved as plain files into data/media/';
+}
+
+function renderNewPreviews() {
+  const box = $('new-media-previews');
+  box.innerHTML = '';
+  box.style.display = pendingFiles.length ? 'flex' : 'none';
+  pendingFiles.forEach((f, i) => {
+    if (!f._url) f._url = URL.createObjectURL(f);
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    t.innerHTML = f.type.startsWith('video')
+      ? `<video src="${f._url}" preload="metadata" muted></video><div class="play">▶</div>`
+      : `<img src="${f._url}">`;
+    const rm = document.createElement('button');
+    rm.className = 'rm';
+    rm.type = 'button';
+    rm.title = 'remove';
+    rm.textContent = '✕';
+    rm.onclick = () => {
+      if (f._url) URL.revokeObjectURL(f._url);
+      pendingFiles.splice(i, 1);
+      syncPendingToInput();
+      renderNewPreviews();
+    };
+    t.appendChild(rm);
+    box.appendChild(t);
+  });
+}
+
+$('file-input').addEventListener('change', () => {
+  // absorb whatever the picker returned into the pending list, then re-sync
+  const picked = [...$('file-input').files].filter(f => !pendingFiles.includes(f));
+  addPendingFiles(picked);
+});
+const dz = $('drop-zone');
+['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, (e) => {
+  e.preventDefault(); dz.classList.add('drag');
+}));
+['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, (e) => {
+  e.preventDefault(); dz.classList.remove('drag');
+}));
+dz.addEventListener('drop', (e) => {
+  if (e.dataTransfer && e.dataTransfer.files.length) addPendingFiles(e.dataTransfer.files);
+});
+
+const QUICK_EMOJI = ['❤️','🎂','✈️','💰','🏆','🎉','📸','🎬','🌟','💍','🏠','🎓','🚀','🍼','🥂','🌊'];
+$('emoji-quick').innerHTML = QUICK_EMOJI.map(e => `<button type="button">${e}</button>`).join('');
+$('emoji-quick').querySelectorAll('button').forEach(b => {
+  b.onclick = () => { $('emoji-input').value = b.textContent; syncQuickEmoji(); };
+});
+function syncQuickEmoji() {
+  const v = $('emoji-input').value.trim();
+  $('emoji-quick').querySelectorAll('button').forEach(b =>
+    b.classList.toggle('selected', b.textContent === v));
+}
+$('emoji-input').addEventListener('input', syncQuickEmoji);
+
+$('add-form').onsubmit = async (e) => {
+  e.preventDefault();
+  const btn = $('save-btn');
+  btn.disabled = true;
+
+  try {
+    const files = $('file-input').files;
+    const media = [];
+    for (let i = 0; i < files.length; i++) {
+      btn.textContent = `uploading ${i + 1}/${files.length}…`;
+      const f = files[i];
+      const res = await fetch('/api/upload?name=' + encodeURIComponent(f.name) + '&profile=' + encodeURIComponent(db.activeProfile), {
+        method: 'POST',
+        body: f,
+      });
+      const info = await res.json();
+      // trust browser mime over extension when available
+      if (f.type.startsWith('video')) info.type = 'video';
+      else if (f.type.startsWith('image')) info.type = 'image';
+      media.push(info);
+    }
+    const fields = {
+      date: $('date-input').value,
+      endDate: $('end-date-input').value || null,
+      title: $('title-input').value.trim(),
+      emoji: $('emoji-input').value.trim() || '📌',
+      note: $('note-input').value.trim(),
+      media: [...formMedia, ...media],
+    };
+    if (editingId) {
+      const m = db.memories.find(x => x.id === editingId);
+      const removed = (m.media || []).filter(old => !formMedia.some(f => f.file === old.file));
+      for (const md of removed) await fetch('/api/' + md.file, { method: 'DELETE' });
+      Object.assign(m, fields);
+    } else {
+      db.memories.push({ id: 'm' + Date.now() + Math.floor(Math.random() * 1000), profile: db.activeProfile, ...fields });
+    }
+    await saveDb();
+    renderWeekMemories(openWeekIdx);
+    render();
+    resetFormState();
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'save memory';
+  }
+};
+
+// ---------- lightbox ----------
+let lbList = null, lbIdx = 0, lbMem = null;
+
+function openLightbox(list, i, mem) {
+  lbList = Array.isArray(list) ? list : [list];
+  lbIdx = i || 0;
+  lbMem = mem || null;
+  renderLightbox();
+  $('lightbox').classList.add('open');
+}
+
+function renderLightbox() {
+  const md = lbList[lbIdx];
+  const lb = $('lightbox');
+  const many = lbList.length > 1;
+  lb.innerHTML = `
+    <button class="lb-x" title="close">✕</button>
+    ${many ? `<button class="lb-nav lb-prev" title="previous">‹</button><button class="lb-nav lb-next" title="next">›</button>` : ''}
+    <figure class="lb-stage">
+      ${md.type === 'video'
+        ? `<video src="/${md.file}" controls autoplay></video>`
+        : `<img src="/${md.file}">`}
+      ${lbMem ? `<figcaption class="lb-caption">
+          <span>${lbMem.emoji || '📌'} ${escapeHtml(lbMem.title)}</span>
+          <span class="lb-date">${memDateText(lbMem)}</span>
+          ${many ? `<span class="lb-count">${lbIdx + 1} / ${lbList.length}</span>` : ''}
+        </figcaption>` : ''}
+    </figure>`;
+  if (many) {
+    lb.querySelector('.lb-prev').onclick = (e) => { e.stopPropagation(); stepLightbox(-1); };
+    lb.querySelector('.lb-next').onclick = (e) => { e.stopPropagation(); stepLightbox(1); };
+  }
+}
+
+function stepLightbox(d) {
+  lbIdx = (lbIdx + d + lbList.length) % lbList.length;
+  renderLightbox();
+}
+
+function closeLightbox() {
+  const lb = $('lightbox');
+  lb.classList.remove('open');
+  lbList = null; lbMem = null;
+  // clear after the fade so video stops but the exit still animates
+  setTimeout(() => { if (!lb.classList.contains('open')) lb.innerHTML = ''; }, 200);
+}
+
+$('lightbox').onclick = (e) => {
+  if (e.target.closest('video, .lb-caption, .lb-nav')) return;
+  closeLightbox();
+};
+
+// ---------- overlays ----------
+document.querySelectorAll('[data-close]').forEach(b => {
+  b.onclick = () => $(b.dataset.close).classList.remove('open');
+});
+document.querySelectorAll('.overlay').forEach(ov => {
+  ov.addEventListener('mousedown', (e) => {
+    // first-run setup (no birth date yet) is the only modal that must stay open
+    if (e.target === ov && (ov.id !== 'setup-overlay' || db.birthDate)) ov.classList.remove('open');
+  });
+});
+document.addEventListener('keydown', (e) => {
+  const lbOpen = $('lightbox').classList.contains('open');
+  if (lbOpen && lbList && lbList.length > 1) {
+    if (e.key === 'ArrowLeft') { stepLightbox(-1); return; }
+    if (e.key === 'ArrowRight') { stepLightbox(1); return; }
+  }
+  if (e.key === 'Escape') {
+    // close only the topmost layer per press
+    if (lbOpen) { closeLightbox(); return; }
+    $('week-overlay').classList.remove('open');
+    $('profile-overlay').classList.remove('open');
+    if (db.birthDate) $('setup-overlay').classList.remove('open');
+  }
+});
+
+// ---------- setup / settings ----------
+$('setup-form').onsubmit = async (e) => {
+  e.preventDefault();
+  db.name = $('name-input').value.trim();
+  db.birthDate = $('birth-input').value;
+  await saveDb();
+  $('setup-overlay').classList.remove('open');
+  renderProfileBar();
+  render();
+};
+$('settings-btn').onclick = () => {
+  $('setup-hero').style.display = 'none';
+  $('name-input').value = db.name || '';
+  $('birth-input').value = db.birthDate || '';
+  $('display-zone').style.display = 'grid';
+  $('pill-mode').value = db.pillMode === 'stacked' ? 'stacked' : 'side';
+  $('yr-marks').checked = !!db.yearMarks;
+  renderProfilesManage();
+  $('setup-overlay').classList.add('open');
+};
+
+$('yr-marks').onchange = async () => {
+  db.yearMarks = $('yr-marks').checked;
+  await saveDb();
+  render();
+};
+
+$('pill-mode').onchange = async () => {
+  db.pillMode = $('pill-mode').value === 'stacked' ? 'stacked' : 'side';
+  await saveDb();
+  render();
+};
+
+function renderProfilesManage() {
+  $('profiles-zone').style.display = 'grid';
+  const box = $('profiles-manage');
+  box.innerHTML = '';
+  for (const p of db.profiles) {
+    const n = db.memories.filter(m => (m.profile || 'main') === p.id).length;
+    const row = document.createElement('div');
+    row.className = 'prof-row';
+    row.innerHTML = `<span class="pe">${p.emoji}</span><span class="pn">${escapeHtml(p.name)}</span><span class="pc">${n} ${n === 1 ? 'memory' : 'memories'}</span><span class="acts"></span>`;
+    const acts = row.querySelector('.acts');
+    const arch = document.createElement('button');
+    arch.textContent = 'archive';
+    arch.title = "move this profile's memories into its archive folder";
+    arch.disabled = !n;
+    arch.onclick = async () => {
+      if (!confirm(`Move ${p.emoji} ${p.name}'s ${n} ${n === 1 ? 'memory' : 'memories'} (and media) into its archive folder? Nothing is deleted — the profile stays, empty.`)) return;
+      const res = await (await fetch('/api/reset', {
+        method: 'POST',
+        body: JSON.stringify({ profile: p.id }),
+      })).json();
+      if (res.ok) {
+        await reloadDb();
+        renderProfilesManage();
+      } else {
+        alert('Archive failed: ' + (res.error || 'unknown error'));
+      }
+    };
+    acts.appendChild(arch);
+    if (p.id !== 'main') {
+      const del = document.createElement('button');
+      del.className = 'danger';
+      del.textContent = 'delete';
+      del.onclick = async () => {
+        if (!confirm(`Delete profile "${p.name}"? Its ${n} ${n === 1 ? 'memory is' : 'memories are'} archived first (data/profiles/${p.id}/archive/) — nothing is lost.`)) return;
+        const res = await (await fetch('/api/profile-delete', {
+          method: 'POST',
+          body: JSON.stringify({ profile: p.id }),
+        })).json();
+        if (res.ok) {
+          await reloadDb();
+          renderProfileBar();
+          renderProfilesManage();
+        } else {
+          alert('Delete failed: ' + (res.error || 'unknown error'));
+        }
+      };
+      acts.appendChild(del);
+    }
+    box.appendChild(row);
+  }
+}
+
+$('jump-today').onclick = () => {
+  const el = $('current-week');
+  if (el) el.scrollIntoView({ block: 'center' });
+};
+
+// ---------- hover tooltip ----------
+const tip = $('tip');
+function hideTip() { tip.classList.remove('show'); }
+
+$('grid').addEventListener('mouseover', (e) => {
+  const el = e.target.closest('.wk, .pill');
+  if (!el || el.dataset.w === undefined) return;
+  const w = +el.dataset.w;
+  const ws = weekStart(w);
+  const we = new Date(ws.getTime() + 6 * 864e5);
+  const currentWeek = Math.floor((new Date() - weekAnchor()) / WEEK);
+  const sameYear = ws.getFullYear() === we.getFullYear();
+  const range = fmtDate(ws, sameYear ? { month: 'short', day: 'numeric' } : undefined)
+    + ' – ' + fmtDate(we);
+  const age = Math.floor(w * 7 / 365.25);
+  const meta = w > currentWeek
+    ? `week ${w.toLocaleString()} · not yet lived`
+    : `week ${w.toLocaleString()} · age ${age}`;
+  tip.innerHTML = `<div class="range">${range}</div><div class="meta">${meta}</div>`;
+  tip.classList.add('show');
+  const r = el.getBoundingClientRect();
+  let left = r.left + r.width / 2 - tip.offsetWidth / 2;
+  left = Math.max(8, Math.min(left, innerWidth - tip.offsetWidth - 8));
+  let top = r.top - tip.offsetHeight - 9;
+  if (top < 8) top = r.bottom + 9;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+});
+$('grid').addEventListener('mouseout', (e) => {
+  if (e.target.closest('.wk, .pill')) hideTip();
+});
+$('grid').addEventListener('click', hideTip);
+window.addEventListener('scroll', hideTip, { passive: true });
+
+// re-flow the grid when the window is resized
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if (db.birthDate) render(); }, 150);
+});
+
+// ---------- boot ----------
+(async function boot() {
+  db = await (await fetch('/api/db')).json();
+  if (!db.memories) db.memories = [];
+  if (!db.profiles || !db.profiles.length) db.profiles = [{ id: 'main', name: 'Main', emoji: '🏠' }];
+  if (!db.profiles.some(p => p.id === db.activeProfile)) db.activeProfile = 'main';
+  if (!db.birthDate) {
+    $('setup-hero').style.display = 'flex';
+    $('setup-overlay').classList.add('open');
+  } else {
+    renderProfileBar();
+    render();
+    const m = location.hash.match(/^#w(\d+)$/);
+    if (m) openWeek(parseInt(m[1], 10));
+  }
+})();
+</script>
+</body>
+</html>
